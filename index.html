@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de LED acoplado ao cubo | TCC CIETEC 2026</title>
+<meta name="description" content="Sistema automatizado de efeitos visuais com painel de LED acoplado ao cubo, controlado por Arduino e sensível ao som. Trabalho de Conclusão de Curso – CIETEC, 2026.">
+<meta name="theme-color" content="#07070f">
+<meta property="og:title" content="Painel de LED acoplado ao cubo">
+<meta property="og:description" content="Painel com 20 LEDs que reage ao som, controlado por Arduino. TCC – CIETEC 2026.">
+<meta property="og:image" content="img/hero-painel.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070f; --bg2:#0e0f1a; --card:#131525; --line:#23263d;
+  --tx:#e9eaf2; --mut:#9a9db5; --g:#2ee87a; --y:#ffd23f; --r:#ff4d4d;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.2;margin:0 0 .5em}
+h2{font-size:clamp(1.6rem,3.2vw,2.2rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+a{color:var(--g)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.eyebrow{font:500 .78rem/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:14px;display:block}
+.lead{color:var(--mut);font-size:1.07rem;max-width:760px}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:20;background:rgba(7,7,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font:700 1.05rem "Space Grotesk";color:var(--tx);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.dots{display:grid;grid-template-columns:repeat(4,5px);gap:2px}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--g)}
+.dots i:nth-child(n+9){background:var(--y)}.dots i:nth-child(n+13){background:var(--r)}
+nav.menu{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav.menu a{color:var(--mut);text-decoration:none;font-size:.88rem;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav.menu a:hover{color:var(--tx);background:var(--card)}
+
+/* hero */
+.hero{padding:56px 0 72px;border-top:0}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,5vw,3.5rem);letter-spacing:-.02em}
+.hero h1 span{color:var(--g)}
+.tag{display:inline-block;font:500 .8rem "JetBrains Mono",monospace;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font:700 1.5rem "Space Grotesk";color:var(--tx)}
+.stat small{color:var(--mut);font-size:.78rem;line-height:1.3;display:block}
+figure{margin:0}
+.photo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#000}
+figcaption{color:var(--mut);font-size:.85rem;margin-top:10px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--tx);background:var(--card);cursor:pointer;font-size:.95rem}
+.btn.pri{background:var(--g);color:#04120a;border-color:var(--g)}
+
+/* cards */
+.cards{display:grid;gap:20px}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c2{grid-template-columns:repeat(2,1fr)}
+.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card p:last-child{margin-bottom:0}
+.num{font:500 .8rem "JetBrains Mono",monospace;color:var(--g)}
+
+/* modes */
+.mode{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.mode .ph{aspect-ratio:4/3;overflow:hidden;background:#000}
+.mode .ph video{width:100%;height:100%;object-fit:cover;display:block}
+.photo video{width:100%;display:block;aspect-ratio:630/534;object-fit:cover}
+.mode .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.key{display:inline-block;font:500 .75rem "JetBrains Mono",monospace;background:#1d2036;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--tx);margin-bottom:10px}
+.sim-wrap{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:14px;border-top:1px dashed var(--line)}
+.sim{display:grid;grid-template-columns:repeat(4,16px);grid-template-rows:repeat(5,16px);gap:7px;padding:12px;background:#05050a;border-radius:10px;border:1px solid var(--line)}
+.sim i{border-radius:50%;background:#1a1c2c;transition:background .06s,box-shadow .06s}
+.sim i.on.g{background:var(--g);box-shadow:0 0 10px var(--g)}
+.sim i.on.y{background:var(--y);box-shadow:0 0 10px var(--y)}
+.sim i.on.r{background:var(--r);box-shadow:0 0 10px var(--r)}
+.sim-wrap small{color:var(--mut);font-size:.8rem;line-height:1.4}
+.vol{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 22px}
+.vol label{font-size:.9rem;color:var(--mut)}
+.vol input[type=range]{flex:1;min-width:160px;accent-color:var(--g)}
+.vol output{font:500 .9rem "JetBrains Mono",monospace;min-width:70px}
+
+
+/* flow */
+.flow{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:18px;align-items:stretch}
+.col h3{font-size:.85rem;font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-bottom:12px}
+.node{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--g);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:.92rem}
+.node b{display:block;font-size:.97rem}
+.node small{color:var(--mut)}
+.node.in{border-left-color:#5ab0ff}
+.node.out{border-left-color:var(--r)}
+.node.dec{border-left-color:var(--y);background:#1b1a14}
+.arrow{text-align:center;color:var(--mut);font-size:1rem;margin:-4px 0 6px;line-height:1}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--mut);font-size:.85rem}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--mut);font-weight:500;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl tfoot td{font-weight:600;border-bottom:0;color:var(--tx)}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 10px}
+.ledmap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.ledmap .sim{grid-template-columns:repeat(4,22px);grid-template-rows:repeat(5,22px);gap:10px}
+.note{font-size:.88rem;color:var(--mut);margin-top:12px}
+
+/* team */
+.member{display:flex;flex-direction:column;gap:6px}
+.avatar{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:700 1.05rem "Space Grotesk";color:#04120a;background:var(--g);margin-bottom:6px}
+.member ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:.92rem}
+.member .role{color:var(--g);font-size:.85rem;font-weight:600}
+
+/* references: sem links azuis */
+.refs p{color:var(--tx);font-size:.93rem;padding-left:2em;text-indent:-2em;margin-bottom:.8em}
+.refs a{color:inherit;text-decoration:none;pointer-events:none}
+
+/* code */
+details.code{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+details.code summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.code summary::after{content:"+";font:500 1.3rem "JetBrains Mono";color:var(--g)}
+details.code[open] summary::after{content:"–"}
+pre{margin:0;padding:18px 20px;max-height:560px;overflow:auto;background:#05050a;border-top:1px solid var(--line);font:13px/1.55 "JetBrains Mono",monospace;color:#cfd3ea;tab-size:2}
+
+/* qr */
+.qr{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+#qrcode{background:#fff;padding:14px;border-radius:14px;width:max-content}
+#qrcode img,#qrcode canvas{display:block}
+.url{font:500 .95rem "JetBrains Mono",monospace;word-break:break-all;color:var(--g)}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--mut);font-size:.88rem}
+footer .wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+footer img{width:56px;border-radius:8px;background:#fff}
+
+@media (max-width:900px){
+  .hero .grid,.flow,.qr{grid-template-columns:1fr}
+  .c3,.c4{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .c3,.c4,.c2{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  section{padding:56px 0}
+  .brand .t{display:none}
+}
+@media print{
+  header.top,.vol,.btns,#acesso{display:none}
+  body{background:#fff;color:#000}
+  .card,.scroll,details.code{border-color:#ccc;background:#fff}
+  pre{max-height:none;background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="t">Painel de LED</span></a>
+    <nav class="menu">
+      <a href="#modos">Modos</a>
+      <a href="#fluxograma">Fluxograma</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#mercado">Público e custo</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#referencial">Referencial</a>
+      <a href="#apendice">Apêndice</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="tag">TCC · Automação Industrial e Administração · CIETEC 2026</span>
+      <h1>Painel de LED <span>acoplado ao cubo</span></h1>
+      <p class="lead">Sistema automatizado de efeitos visuais: um Arduino capta o som do ambiente com um sensor sonoro e transforma a intensidade captada em animações de luz em um painel de 20 LEDs, com três modos selecionados por controle remoto.</p>
+      <div class="stats">
+        <div class="stat"><b>20</b><small>LEDs em 4 colunas de 5</small></div>
+        <div class="stat"><b>3</b><small>modos de efeito</small></div>
+        <div class="stat"><b>6</b><small>níveis de volume (0 a 5)</small></div>
+        <div class="stat"><b>3</b><small>registradores 74HC595</small></div>
+      </div>
+      <div class="btns">
+        <a class="btn pri" href="#modos">Ver os modos em ação</a>
+        <a class="btn" href="#fluxograma">Como funciona</a>
+      </div>
+    </div>
+    <figure>
+      <div class="photo"><video src="video/modo-classico.mp4" poster="video/modo-classico.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo da versão atual do painel de LED acoplado ao cubo, em acrílico preto, com os LEDs reagindo à música tocada em um celular"></video></div>
+      <figcaption>Versão atual do projeto (dezembro de 2026), gravada em funcionamento no modo Clássico enquanto reage à música do celular.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section id="sobre">
+  <div class="wrap">
+    <span class="eyebrow">01 · O projeto</span>
+    <h2>Da teoria à prática</h2>
+    <p class="lead">O trabalho partiu de uma pergunta: como integrar os conhecimentos de sala de aula do curso técnico em um sistema capaz de transformar estímulos sonoros em efeitos luminosos? A resposta foi um protótipo funcional que reúne eletrônica, programação, sistemas embarcados e automação.</p>
+    <div class="cards c3" style="margin-top:28px">
+      <div class="card"><span class="num">Entrada</span><h3>Capta o som</h3><p>O módulo sensor sonoro KY-037 converte as vibrações do ar em um sinal elétrico, lido pela entrada analógica A0 do Arduino.</p></div>
+      <div class="card"><span class="num">Processamento</span><h3>Interpreta a intensidade</h3><p>O Arduino compara cada leitura com o nível de silêncio, medido ao ligar, e converte o resultado em um nível de 0 a 5.</p></div>
+      <div class="card"><span class="num">Saída</span><h3>Acende os LEDs</h3><p>Esse nível define quantos LEDs acendem em cada coluna. A forma de exibir depende do modo escolhido no controle remoto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODOS ============ -->
+<section id="modos">
+  <div class="wrap">
+    <span class="eyebrow">02 · Modos de funcionamento</span>
+    <h2>Três formas de ver o som</h2>
+    <p class="lead">Os modos são selecionados pelas teclas 1, 2 e 3 do controle remoto infravermelho. Em todos eles o som vira um nível de 0 a 5, mas cada modo o representa de um jeito diferente nas quatro colunas. Cada cartão traz um vídeo do painel real, gravado em 9 de dezembro de 2026 com uma música tocando no celular, e uma simulação que reproduz a lógica do código.</p>
+
+    <div class="vol">
+      <label for="vol">Volume simulado</label>
+      <input type="range" id="vol" min="0" max="5" step="1" value="3">
+      <output id="volOut">nível 3</output>
+      <label><input type="checkbox" id="auto" checked> simular música</label>
+    </div>
+
+    <div class="cards c3">
+      <article class="card mode">
+        <div class="ph"><video src="video/modo-classico.mp4" poster="video/modo-classico.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo do Modo Clássico: as colunas sobem e descem com o som"></video></div>
+        <div class="body">
+          <span class="key">Tecla 1 · Modo Clássico</span>
+          <h3>Equalizador (VU meter)</h3>
+          <p>Quanto mais intenso o som, mais LEDs acendem em cada coluna, de baixo para cima. A primeira e a terceira colunas acompanham o nível medido; a segunda e a quarta ficam um LED abaixo, criando um desenho alternado.</p>
+          <div class="sim-wrap"><div class="sim" data-mode="0"></div><small>Simulação ao vivo do Modo Clássico</small></div>
+        </div>
+      </article>
+      <article class="card mode">
+        <div class="ph"><video src="video/modo-radar.mp4" poster="video/modo-radar.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo do Modo Radar: a coluna principal vai e volta deixando um rastro"></video></div>
+        <div class="body">
+          <span class="key">Tecla 2 · Modo Radar</span>
+          <h3>Vaivém com rastro</h3>
+          <p>Uma coluna principal percorre o painel indo e voltando. A altura indica o nível do som e a velocidade cresce com o volume, de 450 a 120 milissegundos por passo. A coluna anterior fica acesa mais baixa, formando um rastro a partir do nível 2. Em silêncio, um único LED continua se deslocando.</p>
+          <div class="sim-wrap"><div class="sim" data-mode="1"></div><small>Simulação ao vivo do Modo Radar</small></div>
+        </div>
+      </article>
+      <article class="card mode">
+        <div class="ph"><video src="video/modo-onda.mp4" poster="video/modo-onda.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo do Modo Onda Animada: as colunas sobem e descem defasadas"></video></div>
+        <div class="body">
+          <span class="key">Tecla 3 · Modo Onda Animada</span>
+          <h3>Onda senoidal</h3>
+          <p>As colunas sobem e descem defasadas, seguindo uma função seno, o que dá a impressão de uma onda atravessando o painel. O volume define a altura máxima: quanto mais intenso o som, mais altas ficam as colunas.</p>
+          <div class="sim-wrap"><div class="sim" data-mode="2"></div><small>Simulação ao vivo do Modo Onda</small></div>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FLUXOGRAMA ============ -->
+<section id="fluxograma">
+  <div class="wrap">
+    <span class="eyebrow">03 · Fluxograma do sistema</span>
+    <h2>Entradas, processamento e saídas</h2>
+    <p class="lead">O sistema recebe duas entradas de informação, o som do ambiente e os comandos do controle remoto, além da alimentação pela porta USB. O Arduino processa essas entradas a cada ciclo e envia o resultado aos LEDs por meio dos registradores de deslocamento.</p>
+
+    <div class="flow" style="margin-top:28px">
+      <div class="col">
+        <h3>Entradas</h3>
+        <div class="node in"><b>Sensor sonoro KY-037</b><small>Saída analógica → pino A0 · leitura de 0 a 1023</small></div>
+        <div class="node in"><b>Receptor IR KY-022</b><small>Pino digital 2 · teclas 1, 2 e 3 do controle (protocolo NEC)</small></div>
+        <div class="node in"><b>Alimentação</b><small>Cabo USB · 5 V para o Arduino e o circuito</small></div>
+      </div>
+      <div class="col">
+        <h3>Processamento (Arduino UNO)</h3>
+        <div class="node"><b>1. Inicialização</b><small>Configura os pinos e mede o silêncio do ambiente (100 leituras em 1 segundo).</small></div>
+        <div class="arrow">↓</div>
+        <div class="node dec"><b>2. Chegou comando do controle?</b><small>Sim → troca o modo (Clássico, Radar ou Onda). Não → mantém o modo atual.</small></div>
+        <div class="arrow">↓</div>
+        <div class="node"><b>3. Mede o som por 20 ms</b><small>Guarda o maior desvio em relação ao silêncio.</small></div>
+        <div class="arrow">↓</div>
+        <div class="node"><b>4. Converte em nível de 0 a 5</b><small>Com suavização: sobe rápido e desce aos poucos.</small></div>
+        <div class="arrow">↓</div>
+        <div class="node"><b>5. Aplica o modo escolhido</b><small>A cada 35 ms, calcula a altura de cada uma das 4 colunas.</small></div>
+        <div class="arrow">↻ repete o ciclo a partir do passo 2</div>
+      </div>
+      <div class="col">
+        <h3>Saídas</h3>
+        <div class="node out"><b>3 × 74HC595</b><small>Pinos 10 (latch), 11 (dados) e 13 (clock) · 24 saídas, 20 em uso</small></div>
+        <div class="node out"><b>20 LEDs + resistores de 220 Ω</b><small>4 colunas × 5 LEDs: verde, verde, amarelo, vermelho, vermelho (de baixo para cima)</small></div>
+        <div class="node out"><b>Monitor serial</b><small>Exibe repouso, volume e altura das colunas para testes</small></div>
+      </div>
+    </div>
+    <div class="legend"><span style="--c:#5ab0ff">entrada</span><span style="--c:var(--g)">processo</span><span style="--c:var(--y)">decisão</span><span style="--c:var(--r)">saída</span></div>
+  </div>
+</section>
+
+<!-- ============ COMPONENTES ============ -->
+<section id="componentes">
+  <div class="wrap">
+    <span class="eyebrow">04 · Componentes e LEDs</span>
+    <h2>O que está dentro do cubo</h2>
+
+    <div class="cards c2" style="margin-top:24px;align-items:start">
+      <div class="card">
+        <h3>Quantidade de LEDs</h3>
+        <div class="ledmap">
+          <div class="sim" id="ledmap"></div>
+          <div>
+            <p style="margin-bottom:.5em"><b>20 LEDs</b> no total, em 4 colunas de 5:</p>
+            <ul style="margin:0;padding-left:18px;color:var(--mut)">
+              <li><b style="color:var(--g)">8 verdes</b>: 2 na base de cada coluna</li>
+              <li><b style="color:var(--y)">4 amarelos</b>: 1 no meio de cada coluna</li>
+              <li><b style="color:var(--r)">8 vermelhos</b>: 2 no topo de cada coluna</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">Cada LED tem seu próprio resistor de 220 Ω e é controlado individualmente por uma das saídas dos três registradores 74HC595.</p>
+      </div>
+      <div class="card">
+        <h3>Estrutura física</h3>
+        <p>O painel foi fixado em uma das faces de uma estrutura em acrílico preto em forma de cubo, que sustenta e abriga o Arduino, os registradores e a fiação. A ideia vem dos cubos de LED, estruturas tridimensionais de LEDs controladas por microcontrolador; neste trabalho, o conceito foi adaptado para um painel plano acoplado ao cubo.</p>
+        <p>O acrílico escuro esconde os componentes internos quando os LEDs estão apagados e realça o brilho quando acesos.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px">Componentes utilizados no painel</h3>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Componente</th><th>Função no projeto</th><th>Qtd.</th><th>Custo unit.</th><th>Custo total</th></tr></thead>
+        <tbody>
+          <tr><td>Placa UNO SMD R3 (ATmega328)</td><td>Unidade de controle; ADC de 10 bits</td><td class="n">1</td><td class="n">R$ 66,68</td><td class="n">R$ 66,68</td></tr>
+          <tr><td>Cabo USB tipo A para tipo B</td><td>Alimentação e gravação do código</td><td class="n">1</td><td class="n">R$ 9,37</td><td class="n">R$ 9,37</td></tr>
+          <tr><td>Protoboard 830 furos</td><td>Montagem e interligação do circuito</td><td class="n">1</td><td class="n">R$ 19,15</td><td class="n">R$ 19,15</td></tr>
+          <tr><td>Sensor de som KY-037</td><td>Captação do som (saída analógica)</td><td class="n">1</td><td class="n">R$ 6,25</td><td class="n">R$ 6,25</td></tr>
+          <tr><td>Módulo receptor infravermelho</td><td>Recebe os comandos do controle</td><td class="n">1</td><td class="n">R$ 4,69</td><td class="n">R$ 4,69</td></tr>
+          <tr><td>Controle remoto infravermelho</td><td>Seleção dos modos (teclas 1, 2 e 3)</td><td class="n">1</td><td class="n">R$ 6,25</td><td class="n">R$ 6,25</td></tr>
+          <tr><td>Registrador de deslocamento 74HC595</td><td>Controle individual dos 20 LEDs</td><td class="n">3</td><td class="n">R$ 2,34</td><td class="n">R$ 7,02</td></tr>
+          <tr><td>LEDs verdes</td><td>Níveis 1 e 2</td><td class="n">8</td><td class="n">R$ 0,31</td><td class="n">R$ 2,48</td></tr>
+          <tr><td>LEDs amarelos</td><td>Nível 3</td><td class="n">4</td><td class="n">R$ 0,31</td><td class="n">R$ 1,24</td></tr>
+          <tr><td>LEDs vermelhos</td><td>Níveis 4 e 5</td><td class="n">8</td><td class="n">R$ 0,31</td><td class="n">R$ 2,48</td></tr>
+          <tr><td>Resistores de 220 Ω</td><td>Limitação de corrente dos LEDs</td><td class="n">20</td><td class="n">R$ 0,16</td><td class="n">R$ 3,20</td></tr>
+          <tr><td>Cabos jumper macho-macho</td><td>Ligações na protoboard</td><td class="n">65</td><td class="n">R$ 0,31</td><td class="n">R$ 20,15</td></tr>
+          <tr><td>Cabos jumper fêmea-fêmea</td><td>Ligações dos módulos</td><td class="n">40</td><td class="n">R$ 0,39</td><td class="n">R$ 15,60</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4">Custo dos componentes eletrônicos do painel</td><td class="n">R$ 164,56</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="note">Os componentes foram adquiridos em um kit de Arduino com custo total de R$ 369,99. A tabela acima lista apenas os itens efetivamente usados no painel; os demais itens do kit, que não fazem parte do projeto, foram retirados da lista. O custo da estrutura de acrílico não está incluído.</p>
+  </div>
+</section>
+
+<!-- ============ MERCADO ============ -->
+<section id="mercado">
+  <div class="wrap">
+    <span class="eyebrow">05 · Público-alvo e marketing</span>
+    <h2>Para quem é o painel</h2>
+    <p class="lead">A pesquisa de mercado ajuda a identificar os consumidores do painel de LED acoplado ao cubo, compreender seus interesses e analisar a demanda por produtos semelhantes.</p>
+
+    <div class="cards c2" style="margin-top:24px">
+      <div class="card">
+        <span class="num">Público principal</span>
+        <h3>Instituições de ensino técnico</h3>
+        <p>Professores e estudantes podem usar o painel como recurso didático em aulas de eletrônica, programação e automação, já que ele mostra na prática a relação entre sensor, microcontrolador e saída luminosa.</p>
+      </div>
+      <div class="card">
+        <span class="num">Públicos secundários</span>
+        <h3>Entusiastas, decoração e eventos</h3>
+        <p>Entusiastas de tecnologia, consumidores que procuram objetos decorativos com efeitos visuais interativos e organizadores de feiras e eventos escolares.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px">Os 4 Ps aplicados ao projeto</h3>
+    <div class="cards c4">
+      <div class="card"><span class="num">01 · Produto</span><h3>Painel de LED acoplado ao cubo</h3><p>Painel com 20 LEDs que reage ao som, com três modos de efeito e controle remoto.</p></div>
+      <div class="card"><span class="num">02 · Custo</span><h3>R$ 164,56 em componentes</h3><p>Valor que considera as despesas de produção e o valor percebido pelo público. O kit completo adquirido custou R$ 369,99.</p></div>
+      <div class="card"><span class="num">03 · Praça</span><h3>Escolas e canais on-line</h3><p>Vitrine virtual acessível por computador ou celular, além de feiras e eventos escolares.</p></div>
+      <div class="card"><span class="num">04 · Promoção</span><h3>Fotos, vídeos e redes</h3><p>Fotografias, vídeos demonstrativos, publicações em redes sociais e o QR Code desta página.</p></div>
+    </div>
+    <p class="note">A viabilidade comercial dependeria de fatores como os custos de produção, a concorrência, a demanda e o interesse dos consumidores.</p>
+  </div>
+</section>
+
+<!-- ============ EQUIPE ============ -->
+<section id="equipe">
+  <div class="wrap">
+    <span class="eyebrow">06 · Equipe e gestão</span>
+    <h2>Quem fez o quê</h2>
+    <p class="lead">A gestão aplicou as funções administrativas do PODC (Planejar, Organizar, Dirigir e Controlar). Na etapa de organização, as tarefas foram distribuídas entre os integrantes de acordo com as competências de cada um.</p>
+
+    <div class="cards c4" style="margin-top:24px">
+      <div class="card member">
+        <div class="avatar">DL</div>
+        <h3>Daniel de Barros Limão</h3>
+        <span class="role">Programação</span>
+        <ul>
+          <li>Desenvolvimento do código na Arduino IDE</li>
+          <li>Calibração do sensor sonoro</li>
+          <li>Criação dos três modos de efeito</li>
+        </ul>
+      </div>
+      <div class="card member">
+        <div class="avatar">ER</div>
+        <h3>Eduardo Quintanilha Ribeiro</h3>
+        <span class="role">Montagem eletrônica</span>
+        <ul>
+          <li>Ligação dos 74HC595, LEDs e resistores</li>
+          <li>Instalação do sensor e do receptor IR</li>
+          <li>Testes elétricos do circuito</li>
+        </ul>
+      </div>
+      <div class="card member">
+        <div class="avatar">IF</div>
+        <h3>Italo Amaro Firmino Ferreira</h3>
+        <span class="role">Estrutura física e testes</span>
+        <ul>
+          <li>Montagem da estrutura de acrílico</li>
+          <li>Fixação e organização do painel</li>
+          <li>Testes de funcionamento e registro fotográfico</li>
+        </ul>
+      </div>
+      <div class="card member">
+        <div class="avatar">SN</div>
+        <h3>Samuel Crespo Nunes</h3>
+        <span class="role">Gestão e administração</span>
+        <ul>
+          <li>Planejamento (PODC) e cronograma</li>
+          <li>Levantamento de custos e pesquisa de mercado</li>
+          <li>Documentação do TCC e vitrine virtual</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center">
+      <img src="img/podc.jpg" alt="Ciclo PODC: Planejar, Organizar, Dirigir e Controlar" style="border-radius:10px;background:#fff">
+      <div>
+        <h3>Ciclo PODC no projeto</h3>
+        <p><b>Planejar:</b> definir objetivos, etapas e recursos. <b>Organizar:</b> distribuir as tarefas da equipe. <b>Dirigir:</b> acompanhar as atividades e orientar os participantes. <b>Controlar:</b> verificar o andamento e garantir que os resultados correspondessem ao planejado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFERENCIAL ============ -->
+<section id="referencial">
+  <div class="wrap">
+    <span class="eyebrow">07 · Referencial teórico</span>
+    <h2>Conceitos aplicados</h2>
+    <div class="cards c2" style="margin-top:24px">
+      <div class="card">
+        <h3>Sensor sonoro</h3>
+        <p>O sensor sonoro converte as vibrações do ar produzidas pelo som em um sinal elétrico que pode ser interpretado por um circuito. O projeto usa o módulo KY-037, composto por um microfone de eletreto, um comparador LM393 e um potenciômetro de ajuste (JOY-IT, 2026).</p>
+        <p>O módulo tem duas saídas. A digital indica apenas se o som ultrapassou o limite ajustado no potenciômetro; a analógica fornece uma tensão que varia conforme o sinal captado. Como o painel precisa representar diferentes níveis de intensidade, foi utilizada a saída analógica, ligada ao pino A0.</p>
+      </div>
+      <div class="card">
+        <h3>Conversão de sinais analógicos para digitais</h3>
+        <p>Um sinal analógico varia continuamente no tempo, enquanto um sistema digital trabalha com valores discretos. Por isso, o som captado passa por um conversor analógico-digital (ADC), que mede a tensão em determinados instantes (amostragem) e atribui a cada medida um número inteiro (quantização).</p>
+        <p>O Arduino UNO possui um ADC de 10 bits, que representa tensões de 0 a 5 V por valores de 0 a 1023, cerca de 4,9 mV por unidade, lidos pela função analogRead() (ARDUINO, 2026). No projeto, o maior desvio medido em 20 ms é convertido em níveis de 0 a 5.</p>
+      </div>
+      <div class="card">
+        <h3>Microcontroladores e Arduino</h3>
+        <p>Microcontroladores são dispositivos programáveis que executam tarefas específicas por meio de instruções armazenadas em memória (MCROBERTS, 2018). O Arduino se destaca pela facilidade de programação, em linguagem baseada em C/C++, e pela ampla comunidade de usuários (MONK, 2017).</p>
+      </div>
+      <div class="card">
+        <h3>Eletrônica básica e automação</h3>
+        <p>Os sistemas automatizados combinam sensores, controladores, atuadores e software para executar tarefas programadas (ROSÁRIO, 2010). No painel, resistores limitam a corrente que chega aos LEDs, componentes de baixo consumo e alta durabilidade (MALVINO; BATES, 2016; PORSANI, 2019).</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">Referências</h3>
+    <div class="refs card">
+      <p>ARDUINO. <b>Arduino Documentation</b>. 2025. Disponível em: docs.arduino.cc. Acesso em: 14 jun. 2026.</p>
+      <p>ARDUINO. <b>analogRead()</b>. 2026. Disponível em: docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/. Acesso em: 9 dez. 2026.</p>
+      <p>BOYLESTAD, Robert L.; NASHELSKY, Louis. <b>Dispositivos eletrônicos e teoria de circuitos</b>. 11. ed. São Paulo: Pearson Education do Brasil, 2013.</p>
+      <p>CAPUANO, Francisco Gabriel; MARINO, Maria Aparecida Mendes. <b>Laboratório de eletricidade e eletrônica</b>. 24. ed. São Paulo: Érica, 2014.</p>
+      <p>CIRIACO, Douglas. <b>O que é Arduíno?</b> Canaltech, 19 jun. 2015. Disponível em: canaltech.com.br/hardware/o-que-e-arduino/. Acesso em: 29 nov. 2026.</p>
+      <p>CNN BRASIL. <b>Automação industrial</b>: o que é e qual sua importância. CNN Brasil, 2023. Disponível em: www.cnnbrasil.com.br. Acesso em: 14 jun. 2026.</p>
+      <p>ENGINERIUM. <b>Automação industrial</b>: definição e conceitos. Enginerium, 2025. Disponível em: enginerium.com.br. Acesso em: 14 jun. 2026.</p>
+      <p>FRANCISCO, Thiago Henrique Almino; COSTA, Alexandre Marino; SANTOS, Adelcio Machado dos; RAMOS, Alexandre Moraes. As funções administrativas e as práticas gerenciais na educação superior privada. <b>Revista de Ciências da Administração</b>, Florianópolis, v. 15, n. 35, p. 95-107, jan./abr. 2013. DOI: 10.5007/2175-8077.2013v15n35p95.</p>
+      <p>INSTITUTO BRASILEIRO DE COACHING (IBC). <b>Instituto Brasileiro de Coaching</b>. 2026. Disponível em: www.ibccoaching.com.br. Acesso em: 29 nov. 2026.</p>
+      <p>JOY-IT. <b>KY-037 Microphone sound sensor (high sensitivity)</b>. 2026. Disponível em: sensorkit.joy-it.net/en/sensors/ky-037. Acesso em: 9 dez. 2026.</p>
+      <p>MACHADO, Cristian de Almeida. Cubo de LED: interação junto com Arduino. <b>REFAQI – Revista de Gestão, Educação e Tecnologia</b>, v. 3, n. 1, p. 7-7, 2018.</p>
+      <p>MAGALHÃES, Roberto. <b>Sensor de palmas usando STM32 MCU</b>. Compraco, 12 jun. 2024. Disponível em: compraco.com.br/blogs/tecnologia-e-desenvolvimento/sensor-de-palmas-usando-stm32-mcu. Acesso em: 29 nov. 2026.</p>
+      <p>MALVINO, Albert Paul; BATES, David J. <b>Eletrônica</b>. 8. ed. Porto Alegre: AMGH, 2016.</p>
+      <p>MCROBERTS, Michael. <b>Arduino básico</b>. 2. ed. São Paulo: Novatec, 2018.</p>
+      <p>MENDANHA, Dionis. <b>Cubo de LED</b>: montagem e programação. 2015.</p>
+      <p>MONK, Simon. <b>Programação com Arduino</b>: começando com sketches. 2. ed. Porto Alegre: Bookman, 2017.</p>
+      <p>PAHC AUTOMAÇÃO. <b>Conheça a história da automação industrial</b>. PAHC Automação, [s.d.]. Disponível em: pahcautomacao.com.br/conheca-a-historia-da-automacao-industrial/. Acesso em: 29 nov. 2026.</p>
+      <p>PORSANI, Rodolfo Nucci. Arte e tecnologia: aplicação de Arduino na montagem de um monitor 3D "Cube LED" (Cubo de Diodo Emissor de Luz). In: <b>Reflexões sobre a arte e o seu ensino 2</b>. Ponta Grossa: Atena Editora, 2019. p. 91-102.</p>
+      <p>ROSÁRIO, João Maurício. <b>Princípios de automação industrial</b>. São Paulo: Baraúna, 2010.</p>
+      <p>SILVA, A.; RODOLPHO, G.; CARRASQUEIRA, M. Automação e transformação tecnológica na sociedade contemporânea. <b>Revista Interface Tecnológica</b>, 2025.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APÊNDICE ============ -->
+<section id="apendice">
+  <div class="wrap">
+    <span class="eyebrow">Apêndice A</span>
+    <h2>Código-fonte do sistema</h2>
+    <p class="lead">Programa completo carregado no Arduino UNO, escrito na Arduino IDE. Requer a biblioteca IRremote.</p>
+    <div class="btns" style="margin:0 0 18px"><a class="btn" href="painel_led.ino" download>Baixar painel_led.ino</a><button class="btn" id="copy" type="button">Copiar código</button></div>
+    <details class="code">
+      <summary>Mostrar código completo (C/C++ para Arduino)</summary>
+      <pre id="codigo">Carregando…</pre>
+    </details>
+  </div>
+</section>
+
+<!-- ============ ACESSO ============ -->
+<section id="acesso">
+  <div class="wrap qr">
+    <div id="qrcode" aria-label="QR Code para esta página"></div>
+    <div>
+      <span class="eyebrow">Acesso rápido</span>
+      <h2>Aponte a câmera e acesse</h2>
+      <p class="lead">Escaneie o QR Code com o celular para abrir esta vitrine virtual.</p>
+      <p class="url" id="url"></p>
+      <div class="btns"><button class="btn pri" id="dlqr" type="button">Baixar QR Code (PNG)</button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-cietec.jpg" alt="Logotipo do CIETEC">
+    <div>
+      <b style="color:var(--tx)">Sistema automatizado de efeitos visuais com painel de LED acoplado ao cubo</b><br>
+      Daniel de Barros Limão · Eduardo Quintanilha Ribeiro · Italo Amaro Firmino Ferreira · Samuel Crespo Nunes<br>
+      Orientação: Profª Mara Regina dos Santos Barcelos · CIETEC, Campos dos Goytacazes – dezembro de 2026<br>
+      Projeto acadêmico: página demonstrativa, sem vendas, pagamentos ou cadastro.
+    </div>
+  </div>
+</footer>
+
+
+<script src="qrcode.js"></script>
+<script>
+// ---------- Simulação dos modos (mesma lógica do código do Arduino) ----------
+const COLORS=['g','g','y','r','r']; // de baixo para cima
+function buildGrid(el){
+  el.innerHTML='';
+  for(let row=4;row>=0;row--) for(let col=0;col<4;col++){
+    const i=document.createElement('i'); i.className=COLORS[row]; i.dataset.c=col; i.dataset.r=row; el.appendChild(i);
+  }
+  return [...el.children];
+}
+function paint(cells,h){ cells.forEach(c=>c.classList.toggle('on',+c.dataset.r<h[+c.dataset.c])); }
+
+const sims=[...document.querySelectorAll('.sim[data-mode]')].map(el=>({mode:+el.dataset.mode,cells:buildGrid(el)}));
+const radar={pos:0,dir:1,prev:-1,last:0};
+function classico(v){return [v,v>0?v-1:0,v,v>1?v-1:0];}
+function radarFx(v,now){
+  const step=450+(120-450)*v/5;
+  if(now-radar.last>=step){radar.last=now;radar.prev=radar.pos;let n=radar.pos+radar.dir;if(n>3||n<0){radar.dir*=-1;n=radar.pos+radar.dir;}radar.pos=n;}
+  const h=[0,0,0,0]; h[radar.pos]=Math.max(1,v);
+  if(radar.prev>=0&&v>=2) h[radar.prev]=Math.max(1,v-2);
+  return h;
+}
+function onda(v,now){const t=now/350;return [0,1,2,3].map(i=>Math.min(5,Math.max(0,Math.round(v*((Math.sin(t+i*1.35)+1)/2)))));}
+
+const volEl=document.getElementById('vol'),volOut=document.getElementById('volOut'),autoEl=document.getElementById('auto');
+let smooth=0,raw=3,lastBeat=0;
+volEl.addEventListener('input',()=>{autoEl.checked=false;});
+function tick(now){
+  if(autoEl.checked){
+    // "música" simulada: batidas a cada ~430 ms com variações
+    if(now-lastBeat>430){lastBeat=now;raw=Math.random()<.15?1:2+Math.round(Math.random()*3);}
+    else if(now-lastBeat>180) raw=Math.max(0,raw-0.08);
+    if(raw>smooth) smooth+=(raw-smooth)*.75; else smooth=Math.max(0,smooth-.06);
+    volEl.value=Math.round(smooth);
+  } else smooth=+volEl.value;
+  const v=Math.min(5,Math.max(0,Math.round(smooth)));
+  volOut.textContent='nível '+v;
+  sims.forEach(s=>paint(s.cells, s.mode===0?classico(v):s.mode===1?radarFx(v,now):onda(v,now)));
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// mapa estático dos 20 LEDs
+paint(buildGrid(document.getElementById('ledmap')),[5,5,5,5]);
+
+// respeita "reduzir movimento" do sistema
+const vids=[...document.querySelectorAll('video')];
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){vids.forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true;});}
+else if('IntersectionObserver' in window){
+  // garante que cada vídeo toque quando aparece na tela (alguns celulares bloqueiam o autoplay)
+  const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause();}),{threshold:.25});
+  vids.forEach(v=>io.observe(v));
+}
+
+// ---------- Código do apêndice ----------
+const pre=document.getElementById('codigo');
+fetch('painel_led.ino').then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>pre.textContent=t)
+  .catch(()=>pre.textContent='Abra o arquivo painel_led.ino pelo botão acima.');
+document.getElementById('copy').addEventListener('click',e=>{
+  navigator.clipboard.writeText(pre.textContent).then(()=>{e.target.textContent='Copiado!';setTimeout(()=>e.target.textContent='Copiar código',1800);});
+});
+
+// ---------- QR Code com o endereço atual da página ----------
+const url=location.href.split('#')[0];
+document.getElementById('url').textContent=url;
+let qrCanvas=null;
+if(window.qrcode){
+  const qr=qrcode(0,'M'); qr.addData(url); qr.make();
+  const n=qr.getModuleCount(), cell=Math.floor(180/n)||4, size=n*cell;
+  qrCanvas=document.createElement('canvas'); qrCanvas.width=qrCanvas.height=size;
+  const ctx=qrCanvas.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,size,size); ctx.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++) if(qr.isDark(r,c)) ctx.fillRect(c*cell,r*cell,cell,cell);
+  document.getElementById('qrcode').appendChild(qrCanvas);
+}
+document.getElementById('dlqr').addEventListener('click',()=>{
+  if(!qrCanvas) return;
+  const out=document.createElement('canvas'), pad=24; out.width=out.height=qrCanvas.width+pad*2;
+  const x=out.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,out.width,out.height); x.drawImage(qrCanvas,pad,pad);
+  const a=document.createElement('a'); a.download='qrcode-painel-led.png'; a.href=out.toDataURL('image/png'); a.click();
+});
+</script>
+</body>
+</html>
