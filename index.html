@@ -120,6 +120,20 @@ figcaption{color:var(--mut);font-size:.85rem;margin-top:10px}
 .member .role{color:var(--g);font-size:.85rem;font-weight:600}
 .team{grid-template-columns:1fr 1fr}
 .avatars{display:flex;gap:8px;margin-top:4px}
+.podc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:p}
+.podc .card{position:relative;border-top:3px solid var(--g)}
+.podc .p2{border-top-color:#5ab0ff}.podc .p3{border-top-color:var(--y)}.podc .p4{border-top-color:var(--r)}
+.podc .p2 .num{color:#5ab0ff}.podc .p3 .num{color:var(--y)}.podc .p4 .num{color:var(--r)}
+.podc ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:.9rem}
+.podc li{margin-bottom:4px}
+.timeline{list-style:none;margin:20px 0 0;padding:0 0 0 28px;border-left:2px solid var(--line);max-width:820px}
+.timeline li{position:relative;padding:0 0 26px 18px}
+.timeline li::before{content:"";position:absolute;left:-36px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--g)}
+.timeline li.final::before{background:var(--g);box-shadow:0 0 12px var(--g)}
+.timeline time{display:block;font:500 .8rem "JetBrains Mono",monospace;color:var(--g);margin-bottom:2px}
+.timeline b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:1.05rem}
+.timeline p{margin:4px 0 0;color:var(--mut);font-size:.93rem}
+
 .curso{display:inline-block;font:500 .74rem "JetBrains Mono",monospace;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px;width:max-content}
 .member ul.nomes{list-style:none;padding:0;margin:0 0 6px;color:var(--tx)}
 .member ul.nomes li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
@@ -147,10 +161,10 @@ footer img{width:56px;border-radius:8px;background:#fff}
 
 @media (max-width:900px){
   .hero .grid,.flow,.qr{grid-template-columns:1fr}
-  .c3,.c4{grid-template-columns:1fr 1fr}
+  .c3,.c4,.podc{grid-template-columns:1fr 1fr}
 }
 @media (max-width:600px){
-  .c3,.c4,.c2,.team{grid-template-columns:1fr}
+  .c3,.c4,.c2,.team,.podc{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
   section{padding:56px 0}
   .brand .t{display:none}
@@ -418,6 +432,7 @@ footer img{width:56px;border-radius:8px;background:#fff}
           <li>Montagem da estrutura física do cubo e fixação do painel</li>
           <li>Programação na Arduino IDE: calibração do sensor, conversão do som em níveis de 0 a 5 e criação dos modos Clássico, Radar e Onda Animada</li>
           <li>Testes de funcionamento e ajustes do sistema</li>
+          <li>Coordenação da equipe: marcava as reuniões e passava as metas de cada integrante</li>
         </ul>
       </div>
       <div class="card member">
@@ -440,13 +455,65 @@ footer img{width:56px;border-radius:8px;background:#fff}
       </div>
     </div>
 
-    <div class="card" style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center">
-      <img src="img/podc.jpg" alt="Ciclo PODC: Planejar, Organizar, Dirigir e Controlar" style="border-radius:10px;background:#fff">
-      <div>
-        <h3>Ciclo PODC no projeto</h3>
-        <p><b>Planejar:</b> definir objetivos, etapas e recursos. <b>Organizar:</b> distribuir as tarefas da equipe. <b>Dirigir:</b> acompanhar as atividades e orientar os participantes. <b>Controlar:</b> verificar o andamento e garantir que os resultados correspondessem ao planejado.</p>
+    <h3 style="margin-top:44px">Ciclo PODC aplicado ao projeto</h3>
+    <p class="note" style="margin-top:0;margin-bottom:18px">O que a equipe fez em cada uma das quatro funções administrativas, do lançamento do TCC, em 18 de março, à apresentação final, em 7 de dezembro de 2026.</p>
+    <div class="podc">
+      <div class="card p1">
+        <span class="num">P · Planejar</span>
+        <h3>Definir o quê, como e com quê</h3>
+        <ul>
+          <li>Na primeira reunião, duas semanas após o lançamento do TCC, a equipe escolheu o tema e definiu as primeiras metas</li>
+          <li>Pesquisa bibliográfica sobre automação, eletrônica e Arduino</li>
+          <li>Replanejamento após a primeira apresentação: com o protótipo já iniciado, o professor orientador indicou a inclusão do microfone, e o painel passou a reagir ao som</li>
+          <li>Escolha dos componentes e levantamento dos custos</li>
+          <li>Definição de um calendário guiado pelas apresentações de julho, novembro e dezembro</li>
+        </ul>
+      </div>
+      <div class="card p2">
+        <span class="num">O · Organizar</span>
+        <h3>Dividir tarefas e recursos</h3>
+        <ul>
+          <li>Divisão da equipe em duas frentes: automação (Daniel) e administração e demais etapas (Eduardo, Italo e Samuel)</li>
+          <li>Reuniões periódicas, marcadas por Daniel, com metas para cada integrante até o encontro seguinte</li>
+          <li>Separação dos materiais e encomenda da caixa de acrílico cortada em CNC</li>
+          <li>Organização do trabalho escrito por capítulos</li>
+        </ul>
+      </div>
+      <div class="card p3">
+        <span class="num">D · Dirigir</span>
+        <h3>Conduzir a execução</h3>
+        <ul>
+          <li>Daniel conduzia as reuniões, repassava as metas e acompanhava o andamento de cada frente</li>
+          <li>Orientação do professor orientador responsável pelo projeto em cada etapa</li>
+          <li>Integração entre o protótipo e o trabalho escrito, para que o texto descrevesse o projeto real</li>
+          <li>Aplicação das correções indicadas pelas professoras após cada apresentação</li>
+        </ul>
+      </div>
+      <div class="card p4">
+        <span class="num">C · Controlar</span>
+        <h3>Verificar e corrigir</h3>
+        <ul>
+          <li>As três apresentações funcionaram como pontos de controle do andamento</li>
+          <li>Testes de funcionamento a cada nova versão do protótipo</li>
+          <li>Melhorias no código ao longo do processo, como a calibração automática do sensor e o ajuste dos efeitos</li>
+          <li>Teste de outras formas de montagem e de alternativas de ligação, devido à complexidade do circuito, até chegar à versão final</li>
+          <li>Conferência da lista de componentes e dos custos com o que foi realmente usado</li>
+        </ul>
       </div>
     </div>
+
+    <h3 style="margin-top:48px">Linha do tempo do projeto</h3>
+    <ol class="timeline">
+      <li><time>18 mar. 2026</time><b>Lançamento do TCC</b><p>A proposta de trabalho é passada à turma e a equipe é formada.</p></li>
+      <li><time>1º abr. 2026</time><b>Primeira reunião da equipe</b><p>Duas semanas após o lançamento, Daniel marca a primeira reunião: a equipe escolhe o tema, divide as frentes de trabalho e define as metas iniciais de pesquisa.</p></li>
+      <li><time>abr. a jun.</time><b>Reuniões de acompanhamento</b><p>Daniel passa a marcar reuniões periódicas para acompanhar as metas de pesquisa e a preparação da parte escrita.</p></li>
+      <li><time>8 jul. 2026</time><b>Primeira apresentação</b><p>Apresentação do esboço do TCC, com a parte escrita e a proposta do projeto, ainda sem o protótipo físico.</p></li>
+      <li><time>jul.</time><b>Início do protótipo e mudança da proposta</b><p>Após a primeira apresentação, a equipe inicia a montagem do protótipo. Com o trabalho já em andamento, as indicações do professor orientador levam a equipe a alterar o projeto: é adicionado o microfone, e o painel passa a reagir ao som.</p></li>
+      <li><time>jul. a out.</time><b>Desenvolvimento do protótipo</b><p>Montagem do circuito e programação da reação ao som. Diante da complexidade das ligações, a equipe testa outras formas de montagem e alternativas de ligação, enquanto o código é melhorado a cada teste.</p></li>
+      <li><time>4 nov. 2026</time><b>Semana do Jovem Pesquisador</b><p>Apresentação do primeiro protótipo funcional, ainda em fase de melhorias.</p></li>
+      <li><time>nov. a dez.</time><b>Melhorias finais</b><p>Ajustes no código, na montagem e no trabalho escrito, incluindo as correções indicadas pelas professoras.</p></li>
+      <li class="final"><time>7 dez. 2026</time><b>Apresentação da versão final</b><p>O painel de LED acoplado ao cubo é apresentado em sua versão final, com os três modos de efeito funcionando.</p></li>
+    </ol>
   </div>
 </section>
 

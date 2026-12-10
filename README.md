@@ -8,7 +8,7 @@ Orientação: Profª Mara Regina dos Santos Barcelos.
 ## Conteúdo
 - `index.html` – página do projeto
 - `video/` – vídeos atuais de cada modo de funcionamento (Clássico, Radar e Onda Animada)
-- `img/` – foto de capa para redes sociais, logotipo e figura do PODC
+- `img/` – foto de capa para redes sociais e logotipo
 - `painel_led.ino` – código-fonte do Arduino (Apêndice A)
 - `qrcode.js` – gerador de QR Code (licença MIT, Kazuhiko Arase)
 
