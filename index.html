@@ -348,37 +348,50 @@ footer img{width:56px;border-radius:8px;background:#fff}
       </div>
       <div class="card">
         <h3>Estrutura física</h3>
-        <p>O painel foi fixado em uma das faces de uma caixa de acrílico preto em forma de cubo, cortada em máquina CNC, que sustenta e abriga o Arduino, os registradores e a fiação. A ideia vem dos cubos de LED, estruturas tridimensionais de LEDs controladas por microcontrolador; neste trabalho, o conceito foi adaptado para um painel plano acoplado ao cubo.</p>
-        <p>O acrílico escuro esconde os componentes internos quando os LEDs estão apagados e realça o brilho quando acesos.</p>
+        <p>A estrutura é uma caixa de acrílico preto em forma de cubo, cortada em máquina CNC, que abriga o Arduino, os registradores e a fiação. Uma das faces foi furada na própria CNC, com 20 furos em 4 colunas de 5, e os LEDs foram encaixados diretamente nesses furos: o painel é a própria face do cubo.</p>
+        <p>Por isso o projeto não é um cubo de LEDs tridimensional, e sim um painel plano de LEDs integrado a uma face do cubo. O acrílico escuro esconde os componentes internos quando os LEDs estão apagados e realça o brilho quando acesos.</p>
       </div>
     </div>
 
-    <h3 style="margin-top:40px">Componentes utilizados no painel</h3>
+    <h3 style="margin-top:40px">Custos do projeto</h3>
     <div class="scroll">
       <table class="tbl">
-        <thead><tr><th>Componente</th><th>Função no projeto</th><th>Qtd.</th><th>Custo unit.</th><th>Custo total</th></tr></thead>
+        <thead><tr><th>Item</th><th>Quantidade</th><th>Custo</th></tr></thead>
         <tbody>
-          <tr><td>Placa Arduino UNO R3</td><td>Unidade de controle; ADC de 10 bits</td><td class="n">1</td><td class="n">R$ 66,68</td><td class="n">R$ 66,68</td></tr>
-          <tr><td>Protoboard</td><td>Interligação do circuito</td><td class="n">1</td><td class="n">R$ 19,15</td><td class="n">R$ 19,15</td></tr>
-          <tr><td>Sensor de som KY-037</td><td>Captação do som (saída analógica)</td><td class="n">1</td><td class="n">R$ 6,25</td><td class="n">R$ 6,25</td></tr>
-          <tr><td>Módulo receptor infravermelho</td><td>Recebe os comandos do controle</td><td class="n">1</td><td class="n">R$ 4,69</td><td class="n">R$ 4,69</td></tr>
-          <tr><td>Controle remoto infravermelho</td><td>Seleção dos modos (teclas 1, 2 e 3)</td><td class="n">1</td><td class="n">R$ 6,25</td><td class="n">R$ 6,25</td></tr>
-          <tr><td>CI registrador de deslocamento 74HC595</td><td>Controle individual dos 20 LEDs</td><td class="n">3</td><td class="n">R$ 2,34</td><td class="n">R$ 7,02</td></tr>
-          <tr><td>LED RGB de cátodo comum</td><td>8 em verde (níveis 1 e 2) e 8 em vermelho (níveis 4 e 5)</td><td class="n">16</td><td class="n">R$ 1,56</td><td class="n">R$ 24,96</td></tr>
-          <tr><td>LED amarelo</td><td>Nível 3</td><td class="n">4</td><td class="n">R$ 0,31</td><td class="n">R$ 1,24</td></tr>
-          <tr><td>Resistor de 1 kΩ</td><td>Limitação de corrente dos LEDs</td><td class="n">20</td><td class="n">R$ 0,16</td><td class="n">R$ 3,20</td></tr>
-          <tr><td>Fio (1 m)</td><td>Cortado para ligar os LEDs aos CIs</td><td class="n">1 m</td><td class="n">—</td><td class="n">—</td></tr>
-          <tr><td>Cabos jumper</td><td>Ligações de 5 V, GND, entrada analógica do sensor e entrada digital do receptor IR</td><td class="n">variados</td><td class="n">—</td><td class="n">—</td></tr>
-          <tr><td>Fio de solda (estanho)</td><td>Soldagem das ligações</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
-          <tr><td>Ferro de solda</td><td>Ferramenta de montagem</td><td class="n">1</td><td class="n">—</td><td class="n">—</td></tr>
-          <tr><td>Caixa de acrílico cortada em CNC</td><td>Estrutura do cubo e suporte do painel</td><td class="n">1</td><td class="n">—</td><td class="n">—</td></tr>
-          <tr><td>Cabo USB</td><td>Alimentação e gravação do código</td><td class="n">1</td><td class="n">R$ 9,37</td><td class="n">R$ 9,37</td></tr>
-          <tr><td>Fonte de carregador de celular (USB)</td><td>Alimentação de 5 V</td><td class="n">1</td><td class="n">—</td><td class="n">—</td></tr>
+          <tr><td>Kit Arduino adquirido no Mercado Livre</td><td class="n">1 kit</td><td class="n">R$ 349,99</td></tr>
+          <tr><td>Registradores 74HC595 (pacote; 3 utilizados)</td><td class="n">10 unidades</td><td class="n">R$ 20,00</td></tr>
+          <tr><td>LEDs RGB de cátodo comum (pacote; 16 utilizados)*</td><td class="n">20 unidades</td><td class="n">R$ 25,00</td></tr>
+          <tr><td>Resistores de 1 kΩ (pacote; 20 utilizados)*</td><td class="n">100 unidades</td><td class="n">R$ 15,00</td></tr>
+          <tr><td>Caixa de acrílico cortada e furada em CNC</td><td class="n">1</td><td class="n">R$ 350,00</td></tr>
+          <tr><td>Ferro de solda</td><td class="n">1</td><td class="n">R$ 50,00</td></tr>
         </tbody>
-        <tfoot><tr><td colspan="4">Custo dos itens com valor levantado</td><td class="n">R$ 148,81</td></tr></tfoot>
+        <tfoot><tr><td colspan="2">Custo total do projeto</td><td class="n">R$ 809,99</td></tr></tfoot>
       </table>
     </div>
-    <p class="note">A tabela lista apenas os materiais efetivamente usados na montagem do painel. Os custos unitários são os do levantamento de recursos do projeto; os itens marcados com “—” não têm custo levantado e não entram no total.</p>
+
+    <h3 style="margin-top:32px">Materiais utilizados na montagem</h3>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Material</th><th>Qtd.</th><th>Função no projeto</th></tr></thead>
+        <tbody>
+          <tr><td>Placa Arduino UNO R3</td><td class="n">1</td><td>Unidade de controle</td></tr>
+          <tr><td>Protoboard</td><td class="n">1</td><td>Interligação dos componentes</td></tr>
+          <tr><td>Sensor de som KY-037</td><td class="n">1</td><td>Captação do som (5 V, GND e A0)</td></tr>
+          <tr><td>Módulo receptor infravermelho</td><td class="n">1</td><td>Recepção dos comandos (pino 2)</td></tr>
+          <tr><td>Controle remoto infravermelho</td><td class="n">1</td><td>Seleção dos modos (teclas 1, 2 e 3)</td></tr>
+          <tr><td>Registrador de deslocamento 74HC595</td><td class="n">3</td><td>Controle individual dos 20 LEDs</td></tr>
+          <tr><td>LED RGB de cátodo comum</td><td class="n">16</td><td>Níveis em verde e em vermelho</td></tr>
+          <tr><td>LED amarelo</td><td class="n">4</td><td>Nível intermediário</td></tr>
+          <tr><td>Resistor de 1 kΩ</td><td class="n">20</td><td>Limitação da corrente dos LEDs</td></tr>
+          <tr><td>Fio</td><td class="n">1 m</td><td>Ligação dos LEDs aos CIs</td></tr>
+          <tr><td>Cabos jumper</td><td class="n">variados</td><td>Ligações de 5 V, GND, sensor e receptor</td></tr>
+          <tr><td>Fio de solda (estanho) e ferro de solda</td><td class="n">—</td><td>Soldagem das ligações</td></tr>
+          <tr><td>Caixa de acrílico cortada e furada em CNC</td><td class="n">1</td><td>Estrutura e face com os LEDs</td></tr>
+          <tr><td>Cabo USB e fonte de carregador de celular</td><td class="n">1 cada</td><td>Gravação do código e alimentação de 5 V</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">A maior parte dos componentes eletrônicos veio do kit de Arduino. Os registradores 74HC595, os LEDs RGB e os resistores foram comprados à parte; dos 10 registradores, 3 foram usados no painel. * Valor estimado com base nos preços do comércio on-line em dezembro de 2026.</p>
   </div>
 </section>
 
@@ -405,7 +418,7 @@ footer img{width:56px;border-radius:8px;background:#fff}
     <h3 style="margin-top:40px">Os 4 Ps aplicados ao projeto</h3>
     <div class="cards c4">
       <div class="card"><span class="num">01 · Produto</span><h3>Painel de LED acoplado ao cubo</h3><p>Painel com 20 LEDs que reage ao som, com três modos de efeito e controle remoto.</p></div>
-      <div class="card"><span class="num">02 · Custo</span><h3>R$ 148,81 em componentes</h3><p>Valor dos componentes eletrônicos levantados. O custo para o consumidor deve considerar as despesas de produção e o valor percebido pelo público.</p></div>
+      <div class="card"><span class="num">02 · Custo</span><h3>R$ 809,99 no protótipo</h3><p>Custo total do protótipo. Numa versão comercial, com placa própria e produção em lote, o custo estimado cai para cerca de R$ 236,00 por unidade, com valor de venda sugerido de R$ 399,90.</p></div>
       <div class="card"><span class="num">03 · Praça</span><h3>Escolas e canais on-line</h3><p>Vitrine virtual acessível por computador ou celular, além de feiras e eventos escolares.</p></div>
       <div class="card"><span class="num">04 · Promoção</span><h3>Fotos, vídeos e redes</h3><p>Fotografias, vídeos demonstrativos, publicações em redes sociais e o QR Code desta página.</p></div>
     </div>
@@ -429,7 +442,7 @@ footer img{width:56px;border-radius:8px;background:#fff}
         <span class="role">Responsável por toda a parte de automação</span>
         <ul>
           <li>Montagem eletrônica: ligação do Arduino, dos três registradores 74HC595, dos 20 LEDs e resistores, do sensor de som KY-037 e do receptor infravermelho</li>
-          <li>Montagem da estrutura física do cubo e fixação do painel</li>
+          <li>Montagem da caixa de acrílico e encaixe dos LEDs na face furada</li>
           <li>Programação na Arduino IDE: calibração do sensor, conversão do som em níveis de 0 a 5 e criação dos modos Clássico, Radar e Onda Animada</li>
           <li>Testes de funcionamento e ajustes do sistema</li>
           <li>Coordenação da equipe: marcava as reuniões e passava as metas de cada integrante</li>
@@ -475,7 +488,7 @@ footer img{width:56px;border-radius:8px;background:#fff}
         <ul>
           <li>Divisão da equipe em duas frentes: automação (Daniel) e administração e demais etapas (Eduardo, Italo e Samuel)</li>
           <li>Reuniões periódicas, marcadas por Daniel, com metas para cada integrante até o encontro seguinte</li>
-          <li>Separação dos materiais e encomenda da caixa de acrílico cortada em CNC</li>
+          <li>Separação dos materiais e corte e furação da caixa de acrílico em CNC</li>
           <li>Organização do trabalho escrito por capítulos</li>
         </ul>
       </div>
