@@ -118,6 +118,11 @@ figcaption{color:var(--mut);font-size:.85rem;margin-top:10px}
 .avatar{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:700 1.05rem "Space Grotesk";color:#04120a;background:var(--g);margin-bottom:6px}
 .member ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:.92rem}
 .member .role{color:var(--g);font-size:.85rem;font-weight:600}
+.team{grid-template-columns:1fr 1fr}
+.avatars{display:flex;gap:8px;margin-top:4px}
+.curso{display:inline-block;font:500 .74rem "JetBrains Mono",monospace;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px;width:max-content}
+.member ul.nomes{list-style:none;padding:0;margin:0 0 6px;color:var(--tx)}
+.member ul.nomes li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
 
 /* references: sem links azuis */
 .refs p{color:var(--tx);font-size:.93rem;padding-left:2em;text-indent:-2em;margin-bottom:.8em}
@@ -145,7 +150,7 @@ footer img{width:56px;border-radius:8px;background:#fff}
   .c3,.c4{grid-template-columns:1fr 1fr}
 }
 @media (max-width:600px){
-  .c3,.c4,.c2{grid-template-columns:1fr}
+  .c3,.c4,.c2,.team{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
   section{padding:56px 0}
   .brand .t{display:none}
@@ -273,9 +278,9 @@ footer img{width:56px;border-radius:8px;background:#fff}
     <div class="flow" style="margin-top:28px">
       <div class="col">
         <h3>Entradas</h3>
-        <div class="node in"><b>Sensor sonoro KY-037</b><small>Saída analógica → pino A0 · leitura de 0 a 1023</small></div>
+        <div class="node in"><b>Sensor sonoro KY-037</b><small>3 pinos ligados: 5 V, GND e saída analógica → A0 · leitura de 0 a 1023</small></div>
         <div class="node in"><b>Receptor IR KY-022</b><small>Pino digital 2 · teclas 1, 2 e 3 do controle (protocolo NEC)</small></div>
-        <div class="node in"><b>Alimentação</b><small>Cabo USB · 5 V para o Arduino e o circuito</small></div>
+        <div class="node in"><b>Alimentação</b><small>Fonte de carregador de celular + cabo USB · 5 V para o Arduino e o circuito</small></div>
       </div>
       <div class="col">
         <h3>Processamento (Arduino UNO)</h3>
@@ -293,7 +298,7 @@ footer img{width:56px;border-radius:8px;background:#fff}
       <div class="col">
         <h3>Saídas</h3>
         <div class="node out"><b>3 × 74HC595</b><small>Pinos 10 (latch), 11 (dados) e 13 (clock) · 24 saídas, 20 em uso</small></div>
-        <div class="node out"><b>20 LEDs + resistores de 220 Ω</b><small>4 colunas × 5 LEDs: verde, verde, amarelo, vermelho, vermelho (de baixo para cima)</small></div>
+        <div class="node out"><b>20 LEDs + resistores de 1 kΩ</b><small>16 RGB e 4 amarelos · cada coluna, de baixo para cima: verde, verde, amarelo, vermelho, vermelho</small></div>
         <div class="node out"><b>Monitor serial</b><small>Exibe repouso, volume e altura das colunas para testes</small></div>
       </div>
     </div>
@@ -315,17 +320,21 @@ footer img{width:56px;border-radius:8px;background:#fff}
           <div>
             <p style="margin-bottom:.5em"><b>20 LEDs</b> no total, em 4 colunas de 5:</p>
             <ul style="margin:0;padding-left:18px;color:var(--mut)">
-              <li><b style="color:var(--g)">8 verdes</b>: 2 na base de cada coluna</li>
-              <li><b style="color:var(--y)">4 amarelos</b>: 1 no meio de cada coluna</li>
-              <li><b style="color:var(--r)">8 vermelhos</b>: 2 no topo de cada coluna</li>
+              <li><b style="color:var(--tx)">16 LEDs RGB</b> de cátodo comum:
+                <ul style="padding-left:16px">
+                  <li><b style="color:var(--g)">8 acendem em verde</b>: 2 na base de cada coluna</li>
+                  <li><b style="color:var(--r)">8 acendem em vermelho</b>: 2 no topo de cada coluna</li>
+                </ul>
+              </li>
+              <li><b style="color:var(--y)">4 LEDs amarelos</b>: 1 no meio de cada coluna</li>
             </ul>
           </div>
         </div>
-        <p class="note">Cada LED tem seu próprio resistor de 220 Ω e é controlado individualmente por uma das saídas dos três registradores 74HC595.</p>
+        <p class="note">Cada LED tem seu próprio resistor de 1 kΩ e é controlado individualmente por uma das saídas dos três registradores 74HC595 (24 saídas, 20 em uso). As ligações entre os LEDs e os CIs foram feitas com fio cortado e soldado com estanho.</p>
       </div>
       <div class="card">
         <h3>Estrutura física</h3>
-        <p>O painel foi fixado em uma das faces de uma estrutura em acrílico preto em forma de cubo, que sustenta e abriga o Arduino, os registradores e a fiação. A ideia vem dos cubos de LED, estruturas tridimensionais de LEDs controladas por microcontrolador; neste trabalho, o conceito foi adaptado para um painel plano acoplado ao cubo.</p>
+        <p>O painel foi fixado em uma das faces de uma caixa de acrílico preto em forma de cubo, cortada em máquina CNC, que sustenta e abriga o Arduino, os registradores e a fiação. A ideia vem dos cubos de LED, estruturas tridimensionais de LEDs controladas por microcontrolador; neste trabalho, o conceito foi adaptado para um painel plano acoplado ao cubo.</p>
         <p>O acrílico escuro esconde os componentes internos quando os LEDs estão apagados e realça o brilho quando acesos.</p>
       </div>
     </div>
@@ -335,24 +344,27 @@ footer img{width:56px;border-radius:8px;background:#fff}
       <table class="tbl">
         <thead><tr><th>Componente</th><th>Função no projeto</th><th>Qtd.</th><th>Custo unit.</th><th>Custo total</th></tr></thead>
         <tbody>
-          <tr><td>Placa UNO SMD R3 (ATmega328)</td><td>Unidade de controle; ADC de 10 bits</td><td class="n">1</td><td class="n">R$ 66,68</td><td class="n">R$ 66,68</td></tr>
-          <tr><td>Cabo USB tipo A para tipo B</td><td>Alimentação e gravação do código</td><td class="n">1</td><td class="n">R$ 9,37</td><td class="n">R$ 9,37</td></tr>
-          <tr><td>Protoboard 830 furos</td><td>Montagem e interligação do circuito</td><td class="n">1</td><td class="n">R$ 19,15</td><td class="n">R$ 19,15</td></tr>
+          <tr><td>Placa Arduino UNO R3</td><td>Unidade de controle; ADC de 10 bits</td><td class="n">1</td><td class="n">R$ 66,68</td><td class="n">R$ 66,68</td></tr>
+          <tr><td>Protoboard</td><td>Interligação do circuito</td><td class="n">1</td><td class="n">R$ 19,15</td><td class="n">R$ 19,15</td></tr>
           <tr><td>Sensor de som KY-037</td><td>Captação do som (saída analógica)</td><td class="n">1</td><td class="n">R$ 6,25</td><td class="n">R$ 6,25</td></tr>
           <tr><td>Módulo receptor infravermelho</td><td>Recebe os comandos do controle</td><td class="n">1</td><td class="n">R$ 4,69</td><td class="n">R$ 4,69</td></tr>
           <tr><td>Controle remoto infravermelho</td><td>Seleção dos modos (teclas 1, 2 e 3)</td><td class="n">1</td><td class="n">R$ 6,25</td><td class="n">R$ 6,25</td></tr>
-          <tr><td>Registrador de deslocamento 74HC595</td><td>Controle individual dos 20 LEDs</td><td class="n">3</td><td class="n">R$ 2,34</td><td class="n">R$ 7,02</td></tr>
-          <tr><td>LEDs verdes</td><td>Níveis 1 e 2</td><td class="n">8</td><td class="n">R$ 0,31</td><td class="n">R$ 2,48</td></tr>
-          <tr><td>LEDs amarelos</td><td>Nível 3</td><td class="n">4</td><td class="n">R$ 0,31</td><td class="n">R$ 1,24</td></tr>
-          <tr><td>LEDs vermelhos</td><td>Níveis 4 e 5</td><td class="n">8</td><td class="n">R$ 0,31</td><td class="n">R$ 2,48</td></tr>
-          <tr><td>Resistores de 220 Ω</td><td>Limitação de corrente dos LEDs</td><td class="n">20</td><td class="n">R$ 0,16</td><td class="n">R$ 3,20</td></tr>
-          <tr><td>Cabos jumper macho-macho</td><td>Ligações na protoboard</td><td class="n">65</td><td class="n">R$ 0,31</td><td class="n">R$ 20,15</td></tr>
-          <tr><td>Cabos jumper fêmea-fêmea</td><td>Ligações dos módulos</td><td class="n">40</td><td class="n">R$ 0,39</td><td class="n">R$ 15,60</td></tr>
+          <tr><td>CI registrador de deslocamento 74HC595</td><td>Controle individual dos 20 LEDs</td><td class="n">3</td><td class="n">R$ 2,34</td><td class="n">R$ 7,02</td></tr>
+          <tr><td>LED RGB de cátodo comum</td><td>8 em verde (níveis 1 e 2) e 8 em vermelho (níveis 4 e 5)</td><td class="n">16</td><td class="n">R$ 1,56</td><td class="n">R$ 24,96</td></tr>
+          <tr><td>LED amarelo</td><td>Nível 3</td><td class="n">4</td><td class="n">R$ 0,31</td><td class="n">R$ 1,24</td></tr>
+          <tr><td>Resistor de 1 kΩ</td><td>Limitação de corrente dos LEDs</td><td class="n">20</td><td class="n">R$ 0,16</td><td class="n">R$ 3,20</td></tr>
+          <tr><td>Fio (1 m)</td><td>Cortado para ligar os LEDs aos CIs</td><td class="n">1 m</td><td class="n">—</td><td class="n">—</td></tr>
+          <tr><td>Cabos jumper</td><td>Ligações de 5 V, GND, entrada analógica do sensor e entrada digital do receptor IR</td><td class="n">variados</td><td class="n">—</td><td class="n">—</td></tr>
+          <tr><td>Fio de solda (estanho)</td><td>Soldagem das ligações</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+          <tr><td>Ferro de solda</td><td>Ferramenta de montagem</td><td class="n">1</td><td class="n">—</td><td class="n">—</td></tr>
+          <tr><td>Caixa de acrílico cortada em CNC</td><td>Estrutura do cubo e suporte do painel</td><td class="n">1</td><td class="n">—</td><td class="n">—</td></tr>
+          <tr><td>Cabo USB</td><td>Alimentação e gravação do código</td><td class="n">1</td><td class="n">R$ 9,37</td><td class="n">R$ 9,37</td></tr>
+          <tr><td>Fonte de carregador de celular (USB)</td><td>Alimentação de 5 V</td><td class="n">1</td><td class="n">—</td><td class="n">—</td></tr>
         </tbody>
-        <tfoot><tr><td colspan="4">Custo dos componentes eletrônicos do painel</td><td class="n">R$ 164,56</td></tr></tfoot>
+        <tfoot><tr><td colspan="4">Custo dos itens com valor levantado</td><td class="n">R$ 148,81</td></tr></tfoot>
       </table>
     </div>
-    <p class="note">Os componentes foram adquiridos em um kit de Arduino com custo total de R$ 369,99. A tabela acima lista apenas os itens efetivamente usados no painel; os demais itens do kit, que não fazem parte do projeto, foram retirados da lista. O custo da estrutura de acrílico não está incluído.</p>
+    <p class="note">A tabela lista apenas os materiais efetivamente usados na montagem do painel. Os custos unitários são os do levantamento de recursos do projeto; os itens marcados com “—” não têm custo levantado e não entram no total.</p>
   </div>
 </section>
 
@@ -379,7 +391,7 @@ footer img{width:56px;border-radius:8px;background:#fff}
     <h3 style="margin-top:40px">Os 4 Ps aplicados ao projeto</h3>
     <div class="cards c4">
       <div class="card"><span class="num">01 · Produto</span><h3>Painel de LED acoplado ao cubo</h3><p>Painel com 20 LEDs que reage ao som, com três modos de efeito e controle remoto.</p></div>
-      <div class="card"><span class="num">02 · Custo</span><h3>R$ 164,56 em componentes</h3><p>Valor que considera as despesas de produção e o valor percebido pelo público. O kit completo adquirido custou R$ 369,99.</p></div>
+      <div class="card"><span class="num">02 · Custo</span><h3>R$ 148,81 em componentes</h3><p>Valor dos componentes eletrônicos levantados. O custo para o consumidor deve considerar as despesas de produção e o valor percebido pelo público.</p></div>
       <div class="card"><span class="num">03 · Praça</span><h3>Escolas e canais on-line</h3><p>Vitrine virtual acessível por computador ou celular, além de feiras e eventos escolares.</p></div>
       <div class="card"><span class="num">04 · Promoção</span><h3>Fotos, vídeos e redes</h3><p>Fotografias, vídeos demonstrativos, publicações em redes sociais e o QR Code desta página.</p></div>
     </div>
@@ -392,47 +404,38 @@ footer img{width:56px;border-radius:8px;background:#fff}
   <div class="wrap">
     <span class="eyebrow">06 · Equipe e gestão</span>
     <h2>Quem fez o quê</h2>
-    <p class="lead">A gestão aplicou as funções administrativas do PODC (Planejar, Organizar, Dirigir e Controlar). Na etapa de organização, as tarefas foram distribuídas entre os integrantes de acordo com as competências de cada um.</p>
+    <p class="lead">A gestão aplicou as funções administrativas do PODC (Planejar, Organizar, Dirigir e Controlar). Na etapa de organização, as tarefas foram divididas em duas frentes: um integrante ficou com toda a parte de automação e os outros três, com a parte de administração e as demais etapas do trabalho.</p>
 
-    <div class="cards c4" style="margin-top:24px">
+    <div class="cards team" style="margin-top:24px">
       <div class="card member">
-        <div class="avatar">DL</div>
+        <span class="num">Automação</span>
+        <div class="avatars"><div class="avatar">DL</div></div>
         <h3>Daniel de Barros Limão</h3>
-        <span class="role">Programação</span>
+        <small class="curso">Técnico em Automação Industrial</small>
+        <span class="role">Responsável por toda a parte de automação</span>
         <ul>
-          <li>Desenvolvimento do código na Arduino IDE</li>
-          <li>Calibração do sensor sonoro</li>
-          <li>Criação dos três modos de efeito</li>
+          <li>Montagem eletrônica: ligação do Arduino, dos três registradores 74HC595, dos 20 LEDs e resistores, do sensor de som KY-037 e do receptor infravermelho</li>
+          <li>Montagem da estrutura física do cubo e fixação do painel</li>
+          <li>Programação na Arduino IDE: calibração do sensor, conversão do som em níveis de 0 a 5 e criação dos modos Clássico, Radar e Onda Animada</li>
+          <li>Testes de funcionamento e ajustes do sistema</li>
         </ul>
       </div>
       <div class="card member">
-        <div class="avatar">ER</div>
-        <h3>Eduardo Quintanilha Ribeiro</h3>
-        <span class="role">Montagem eletrônica</span>
-        <ul>
-          <li>Ligação dos 74HC595, LEDs e resistores</li>
-          <li>Instalação do sensor e do receptor IR</li>
-          <li>Testes elétricos do circuito</li>
+        <span class="num">Administração</span>
+        <div class="avatars"><div class="avatar">ER</div><div class="avatar">IF</div><div class="avatar">SN</div></div>
+        <h3>Eduardo, Italo e Samuel</h3>
+        <ul class="nomes">
+          <li><b>Eduardo Quintanilha Ribeiro</b> <small class="curso">Técnico em Administração</small></li>
+          <li><b>Italo Amaro Firmino Ferreira</b> <small class="curso">Técnico em Automação Industrial</small></li>
+          <li><b>Samuel Crespo Nunes</b> <small class="curso">Técnico em Administração</small></li>
         </ul>
-      </div>
-      <div class="card member">
-        <div class="avatar">IF</div>
-        <h3>Italo Amaro Firmino Ferreira</h3>
-        <span class="role">Estrutura física e testes</span>
+        <span class="role">Responsáveis pela parte de administração e pelas demais etapas</span>
         <ul>
-          <li>Montagem da estrutura de acrílico</li>
-          <li>Fixação e organização do painel</li>
-          <li>Testes de funcionamento e registro fotográfico</li>
-        </ul>
-      </div>
-      <div class="card member">
-        <div class="avatar">SN</div>
-        <h3>Samuel Crespo Nunes</h3>
-        <span class="role">Gestão e administração</span>
-        <ul>
-          <li>Planejamento (PODC) e cronograma</li>
-          <li>Levantamento de custos e pesquisa de mercado</li>
-          <li>Documentação do TCC e vitrine virtual</li>
+          <li>Gestão do projeto com o ciclo PODC: planejamento das etapas, organização e controle do andamento</li>
+          <li>Gestão de recursos: levantamento dos componentes e dos custos</li>
+          <li>Pesquisa de mercado, definição do público-alvo e aplicação dos 4 Ps</li>
+          <li>Pesquisa bibliográfica e redação do trabalho escrito</li>
+          <li>Divulgação: registro em fotos e vídeos e vitrine virtual</li>
         </ul>
       </div>
     </div>
@@ -455,8 +458,8 @@ footer img{width:56px;border-radius:8px;background:#fff}
     <div class="cards c2" style="margin-top:24px">
       <div class="card">
         <h3>Sensor sonoro</h3>
-        <p>O sensor sonoro converte as vibrações do ar produzidas pelo som em um sinal elétrico que pode ser interpretado por um circuito. O projeto usa o módulo KY-037, composto por um microfone de eletreto, um comparador LM393 e um potenciômetro de ajuste (JOY-IT, 2026).</p>
-        <p>O módulo tem duas saídas. A digital indica apenas se o som ultrapassou o limite ajustado no potenciômetro; a analógica fornece uma tensão que varia conforme o sinal captado. Como o painel precisa representar diferentes níveis de intensidade, foi utilizada a saída analógica, ligada ao pino A0.</p>
+        <p>O sensor sonoro converte as vibrações do ar produzidas pelo som em um sinal elétrico que pode ser interpretado por um circuito. O projeto usa o módulo KY-037, que capta o som por meio de um microfone de eletreto (JOY-IT, 2026).</p>
+        <p>No projeto, o módulo é ligado ao Arduino por apenas três pinos: alimentação de 5 V, GND e a saída analógica, conectada à entrada A0. Essa saída fornece uma tensão que varia conforme o som captado, o que permite ao painel representar diferentes níveis de intensidade.</p>
       </div>
       <div class="card">
         <h3>Conversão de sinais analógicos para digitais</h3>
